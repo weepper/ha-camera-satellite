@@ -20,6 +20,12 @@ LAN-local only: no Google services, no Firebase, no accounts, no cloud.
 - (c) LAN-down: local motion TTS + queued snapshots (local work continues)
 - (b) is Phase 2 (API 34+ FGS mic + wake word) — not in this phase
 
+## Phase 2 plan
+- Detailed, source-grounded protocol/module plan: `docs/protocol-plan.md`
+  (Wyoming TCP/framing/satellite events, HA REST/ai_task/companion/generic-camera,
+  wake-word engine, Rust core boundaries, licence findings, verification tasks).
+  Headline corrections vs Phase 1 code are listed there in §8.
+
 ## Key decisions
 - minSdk 26, compileSdk 35, targetSdk 34 (avoids Android 15 boot-time FGS restrictions; see README).
 - One foreground service `SatelliteService` (types camera|microphone where granted) hosts all pipelines. Never two competing services.

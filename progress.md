@@ -44,6 +44,16 @@
   state for 8 s after Start/Stop and Status shows permission states.
   Plan (per user): when workstation `archlinux` is back, reproduce on
   API 26 + API 34 AVDs there (KVM + logcat) before any v0.1.1 release APK.
+- Wrote `docs/protocol-plan.md`: source-verified Phase 2 plan (all modules:
+  Android FGS/Camera2/AudioRecord/NSD/TTS/thermal, HA REST/ai_task/webhook/
+  companion/generic-camera/Wyoming server side, Wyoming framing+satellite
+  events, openWakeWord/TFLite, Rust-on-Android). Researcher subagents all
+  failed with a tooling error; every claim was instead fetched directly from
+  primary sources (upstream repos/docs listed in the plan §1) and the
+  decisive ones (Wyoming event/pipeline/audio/satellite Python, HA
+  assist_satellite + companion setup/sensors, openWakeWord model.py) read
+  in full. Key corrections vs Phase 1 code recorded in plan §8; wake-model
+  bundling ruled out on licence grounds (§9).
 - Added manual-only device test runbook `docs/manual-test-runbook.md`
   (an automated `device-test.sh` was tried and removed at user's request:
   testing is manual actions on phone/HA only).
