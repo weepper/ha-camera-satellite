@@ -31,3 +31,11 @@
   this NAS container; no physical phone attached). Acceptance (a) and (c) remain
   to be run via the README manual checklist on a real API 26+ device.
 - STOPPED after Phase 1 for review (per spec) — Phase 2 not started.
+- GitHub: created public `weepper/ha-camera-satellite`, pushed `main`
+  (`dec2067`), released `v0.1.0` with `ha-camera-satellite-0.1.0-debug.apk`
+  (SHA-256 `8d44cfbc…f19e357`).
+- Added guided on-device test: `scripts/device-test.sh` (interactive,
+  PASS/FAIL per step) + `docs/manual-test-runbook.md`. Verified against a
+  local mock phone server: correct token → 9 PASS/0 FAIL exit 0; wrong
+  token → 6 FAIL exit 1. Script bug found+fixed by the mock run (key-presence
+  vs non-empty check for nullable `last_motion_at`).
