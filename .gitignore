@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+local.properties
+/.idea/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+keystore.properties
+*.jks
+*.keystore
+.DS_Store
+# never commit secrets or on-device queues
+*.env
+secrets/
+snapshot-queue/
