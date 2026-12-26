@@ -321,11 +321,9 @@ RTSP-ready behind `StreamProvider`).
 
 ## Manual device test checklist
 
-> **Executable version:** `scripts/device-test.sh` walks this checklist
-> interactively (adb install/launch, endpoint/auth/snapshot/stream/speak
-> checks, then paused manual steps for permissions, hand-wave motion, HA
-> trace, and airplane-mode). Run `--only-endpoints` for a quick HTTP-only
-> pass. Step-by-step reference: `docs/manual-test-runbook.md`.
+> **Manual-only testing:** step-by-step actions to perform on the phone
+> and in HA are in `docs/manual-test-runbook.md` (no automated test script
+> by design — HAL/camera behaviour needs a human watching the device).
 
 Phase 1 acceptance, on a real device (emulator camera is a poor substitute
 for HAL behaviour):

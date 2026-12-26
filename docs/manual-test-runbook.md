@@ -1,16 +1,10 @@
 # Manual device test runbook (Phase 1)
 
-Step-by-step actions for testing on a real phone. The executable version is
-[`scripts/device-test.sh`](../scripts/device-test.sh) — it walks these same
-steps interactively, automates every HTTP/adb check, and records PASS/FAIL per
-step. This page is the reference if you want to go slowly by hand.
-
-```bash
-# from a workstation/NAS on the same LAN as the phone:
-scripts/device-test.sh --phone-url http://<PHONE_IP>:8080 --token <LAN_TOKEN_FROM_APP>
-# endpoint-only quick pass (no hand-waving, no HA):
-scripts/device-test.sh --only-endpoints --phone-url http://<PHONE_IP>:8080 --token <LAN_TOKEN>
-```
+Step-by-step **manual** actions for testing on a real phone — there is
+deliberately no automated test script: camera/HAL behaviour, hand-waving at
+the lens, hearing TTS, and reading HA traces all need a human on site.
+Work through the sections in order; tick off the expected result of each row
+before moving on.
 
 `<LAN_TOKEN_FROM_APP>` is shown in the app under “LAN endpoints”
 (`LAN token (for HA → phone calls): …`). Never paste it into issues/screenshots.
@@ -81,6 +75,6 @@ scripts/device-test.sh --only-endpoints --phone-url http://<PHONE_IP>:8080 --tok
 ## Recording results
 
 Reply/issue with: device model + Android version, the Features matrix rows,
-`/status` JSON, and the script’s PASS/FAIL summary — **tokens redacted**.
+the `/status` JSON, and which steps above passed/failed — **tokens redacted**.
 That maps 1:1 onto acceptance (a) API 26 install/motion/HA/speak and
 (c) airplane-mode local TTS + queued snapshots. Acceptance (b) is Phase 2.
