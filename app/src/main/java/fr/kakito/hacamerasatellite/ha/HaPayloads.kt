@@ -52,7 +52,7 @@ object HaPayloads {
         body.put("questions", q)
         if (attachmentMediaContentId != null ) {
             val arr = JSONArray()
-            arr.put(attachment(mediaContentId))
+            arr.put(attachment(attachmentMediaContentId))
             body.put("attachments", arr)
         }
         if (state != null) body.put("state", state)
@@ -86,7 +86,7 @@ object HaPayloads {
         val arr = JSONArray(statesJson)
         val ids = mutableListOf<String>()
         for (i in 0 until arr.length()) {
-            val entityId = arr.optJSONObject(i)?.optString("entity_id", "")
+            val entityId = arr.optJSONObject(i)?.optString("entity_id", "") ?: ""
             if (entityId.startsWith("ai_task.")) ids += entityId
         }
         return ids.sorted()
