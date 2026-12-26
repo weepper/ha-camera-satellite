@@ -22,16 +22,19 @@
 - Wyoming canonical encoder (upstream `event.py`): header
   `{type,version,data_length?,payload_length?}` + separate data section;
   our Phase 1 Kotlin encoder inlines `data` (still readable upstream).
-  HA pins `wyoming==1.11.0`; rhasspy satellite master uses newer
-  `RunPipeline(name,snd_format)` fields that do NOT exist in 1.11.0.
+  Version pin follows the HA release tested: HA 2026.5.4 → `wyoming==1.7.2`,
+  dev HEAD → `1.11.0` (audit-corrected; earlier note conflated them).
+  rhasspy satellite master uses `RunPipeline(name,snd_format)` fields that
+  exist in neither.
 - HA connects TO the satellite (satellite listens, ref. port 10700);
   zeroconf `_wyoming._tcp.local.`; HA sends run-satellite → describe→info;
   ping/pong 2s/5s both ways; HA converts mic audio to 16kHz/16bit/mono.
 - Companion sensors must be `register_sensor`-ed before
   `update_sensor_states`; registration requires `app_name`+`os_name`
   (Phase 1 experimental code lacks both — fix list in protocol-plan §8).
-- HA REST service `?return_response` envelope:
-  `{changed_states, service_response:{"<domain>.<service>":{…}}}`.
+- HA REST service `?return_response` envelope (core source beats docs
+  example): `{changed_states, service_response:<unwrapped handler response>}`
+  — no `<domain>.<service>` keying.
 - Generic Camera UI has NO custom-headers option → `?token=` query is the
   only HA-pull auth path. TFLite NNAPI delegate deprecated (Android 15);
   successor path needs Google Play Services → excluded; use CPU interpreter.

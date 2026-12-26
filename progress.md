@@ -54,6 +54,16 @@
   assist_satellite + companion setup/sensors, openWakeWord model.py) read
   in full. Key corrections vs Phase 1 code recorded in plan §8; wake-model
   bundling ruled out on licence grounds (§9).
+- Researcher subagent tooling fix: `agents/researcher.md` had no `model:`
+  pin (unlike planner/reviewer/security-reviewer) and died with
+  `only "auto" is supported for tool_choice` since 2026-12-22. Pinned
+  `opencode-go/muse-ember-1.1#high`, steps 10→30 (framework `f1eac3a` +
+  live NAS copy). Smoke-tested OK, then relaunched all three research
+  tracks as independent audits of `protocol-plan.md`; all corrections
+  folded back (wyoming version pinning per HA release — 2026.5.4→1.7.2,
+  dev→1.11.0; REST `service_response` unwrapped, not keyed; `Info` shapes
+  resolved; companion envelope extra-key rejection; TFLite 2.17.0 is a
+  no-AAR relocation stub, pin 2.16.1/litert; FGS subset confirmed legal).
 - Added manual-only device test runbook `docs/manual-test-runbook.md`
   (an automated `device-test.sh` was tried and removed at user's request:
   testing is manual actions on phone/HA only).
