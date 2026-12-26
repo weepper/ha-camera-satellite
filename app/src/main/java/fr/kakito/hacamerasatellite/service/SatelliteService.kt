@@ -175,7 +175,11 @@ class SatelliteService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        startPipelinesIfNeeded()
+        // Camera/server startup involves binder + socket work that must not
+        // block the main thread (service lifecycle runs there; a block
+        // freezes the UI and looks like a stall). startForeground above is
+        // already posted synchronously, satisfying the Android 12+ ~5s rule.
+        executor.execute { startPipelinesIfNeeded() }
         mainHandler.removeCallbacks(periodicPush)
         mainHandler.postDelayed(periodicPush, STATUS_PUSH_INTERVAL_MS)
         return START_STICKY
@@ -275,6 +279,10 @@ class SatelliteService : Service() {
                 if (::lanServer.isInitialized) lanServer.boundDescription else "—")
             append("\nHA: ").append(settings.haBaseUrl.ifBlank { "(not configured)" })
             append("\nAI task: ").append(settings.aiTaskEntityId.ifBlank { "(none chosen)" })
+            append("\nPermissions: camera=")
+                .append(if (hasPermission(android.Manifest.permission.CAMERA)) "granted" else "DENIED")
+                .append(" microphone=")
+                .append(if (hasPermission(android.Manifest.permission.RECORD_AUDIO)) "granted" else "denied")
             if (lastError.isNotBlank()) append("\nLast error: ").append(lastError)
         }
     }
@@ -439,41 +447,53 @@ class SatelliteService : Service() {
 
     private fun startForegroundCompat(): Boolean {
         val notification = buildNotification()
-        return try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                var types = 0
-                if (hasPermission(android.Manifest.permission.CAMERA)) {
-                    types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
-                }
-                if (hasPermission(android.Manifest.permission.RECORD_AUDIO)) {
-                    types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-                }
-                if (types != 0) {
-                    startForeground(NOTIFICATION_ID, notification, types)
-                } else {
-                    startForeground(NOTIFICATION_ID, notification)
-                }
-            } else {
-                startForeground(NOTIFICATION_ID, notification)
+        // Phase 1 never opens the microphone, so we never request the
+        // microphone FGS type at runtime (Phase 2 will, once the Wyoming
+        // mic pipeline exists). Requesting it here needlessly fails the
+        // start on Android 14+ devices where RECORD_AUDIO was denied.
+        // The manifest still declares camera|microphone as the maximum
+        // allowed set for the service. NOTE: never fall back to the
+        // untyped startForeground() on API 29+ — that infers *all*
+        // manifest types and needs every matching permission.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            if (!hasPermission(android.Manifest.permission.CAMERA)) {
+                lastError = "camera permission not granted (needed for foreground service)"
+                Log.w(TAG, lastError)
+                return false
             }
-            true
-        } catch (t: Throwable) {
-            Log.w(TAG, "typed startForeground failed (${t.javaClass.simpleName}); retrying untyped")
-            try {
-                startForeground(NOTIFICATION_ID, notification)
+            return try {
+                startForeground(
+                    NOTIFICATION_ID, notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                )
                 true
-            } catch (_: Throwable) {
+            } catch (t: Throwable) {
+                lastError = "startForeground(camera) failed: " +
+                    "${t.javaClass.simpleName}: ${t.message}"
+                Log.w(TAG, lastError)
                 false
             }
+        }
+        return try {
+            startForeground(NOTIFICATION_ID, notification)
+            true
+        } catch (t: Throwable) {
+            lastError = "startForeground failed: ${t.javaClass.simpleName}: ${t.message}"
+            Log.w(TAG, lastError)
+            false
         }
     }
 
     private fun hasPermission(permission: String): Boolean =
         checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
+    private val pipelineLock = Any()
+
     private fun startPipelinesIfNeeded() {
-        if (pipelinesStarted) return
-        pipelinesStarted = true
+        synchronized(pipelineLock) {
+            if (pipelinesStarted) return
+            pipelinesStarted = true
+        }
         if (hasPermission(android.Manifest.permission.CAMERA)) {
             effectiveFps = ThermalPolicy.degradedFps(settings.analysisFps, thermalStatus)
             camera.start(effectiveFps)

@@ -17,8 +17,8 @@ android {
         // compileSdk stays 35 so we build against the newest APIs and guard
         // the newer ones at runtime. See README "Android-version quirks".
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     buildTypes {

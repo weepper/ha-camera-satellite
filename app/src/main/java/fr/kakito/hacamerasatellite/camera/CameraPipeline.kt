@@ -76,13 +76,18 @@ class CameraPipeline(
         thread = th
         val h = Handler(th.looper)
         handler = h
-        try {
-            openCamera(h)
-            isRunning = true
-        } catch (t: Throwable) {
-            Log.w(TAG, "camera start failed (${t.javaClass.simpleName}: ${t.message})")
-            listener.onError("camera start failed: ${t.message ?: t.javaClass.simpleName}")
-            stopLocked()
+        isRunning = true
+        // Open the camera ON the camera thread, never on the caller's
+        // (possibly main) thread: CameraManager binder calls can block
+        // for a long time on some HALs and would freeze the UI.
+        h.post {
+            try {
+                openCamera(h)
+            } catch (t: Throwable) {
+                Log.w(TAG, "camera start failed (${t.javaClass.simpleName}: ${t.message})")
+                listener.onError("camera start failed: ${t.message ?: t.javaClass.simpleName}")
+                synchronized(this@CameraPipeline) { stopLocked() }
+            }
         }
     }
 

@@ -191,16 +191,17 @@ class MainActivity : Activity() {
             }
             try {
                 startForegroundService(SatelliteService.startIntent(this))
-                log("Service starting…")
+                log("Service starting… (polling status)")
             } catch (t: Throwable) {
                 log("Start failed: ${t.javaClass.simpleName} ${t.message}")
             }
-            refreshStatusSoon()
+            pollServiceStatus()
         }
         findViewById<Button>(R.id.btn_stop).setOnClickListener {
             stopService(SatelliteService.startIntent(this))
             log("Service stopping…")
             refreshStatusSoon()
+            pollServiceStatus()
         }
         findViewById<Button>(R.id.btn_list_ai).setOnClickListener { listAiTasks() }
         findViewById<Button>(R.id.btn_register_companion).setOnClickListener {
@@ -411,6 +412,37 @@ class MainActivity : Activity() {
 
     private fun refreshStatusSoon() {
         tvStatus.postDelayed({ refreshStatus() }, 800)
+    }
+
+    /**
+     * Poll the service instance for a few seconds after Start/Stop so the
+     * log line reaches a definite outcome instead of sitting on
+     * "Service starting…" forever (which is how a failed foreground start
+     * used to present). The detailed cause, if any, is in the Status
+     * block ("Last error: …" + permission states).
+     */
+    private var pollAttempts = 0
+    private fun pollServiceStatus() {
+        pollAttempts = 0
+        val tick = object : Runnable {
+            override fun run() {
+                pollAttempts++
+                refreshStatus()
+                val instance = SatelliteService.instance
+                if (instance != null) {
+                    tvLog.text = "Service instance up — see Status block " +
+                        "(camera/pipelines start on a worker thread)"
+                    return
+                }
+                if (pollAttempts < 8) {
+                    tvStatus.postDelayed(this, 1000)
+                } else {
+                    tvLog.text = "Service did not stay up — read the Status block " +
+                        "above (Last error + Permissions) and tap “Refresh preview frame”"
+                }
+            }
+        }
+        tvStatus.postDelayed(tick, 1000)
     }
 
     private fun refreshFeatures() {

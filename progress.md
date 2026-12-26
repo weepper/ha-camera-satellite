@@ -34,6 +34,16 @@
 - GitHub: created public `weepper/ha-camera-satellite`, pushed `main`
   (`dec2067`), released `v0.1.0` with `ha-camera-satellite-0.1.0-debug.apk`
   (SHA-256 `8d44cfbc…f19e357`).
+- First on-device report (v0.1.0): Start service appeared to stall on
+  "Service starting…". Fixes in v0.1.1: Phase 1 requests only the CAMERA
+  FGS type at runtime (mic type is Phase 2; the old untyped fallback
+  inferred all manifest types incl. microphone and could fail on
+  Android 14+ without RECORD_AUDIO); exact startForeground exception is
+  now recorded in `lastError` and shown in Status; pipeline startup moved
+  off the main thread (service executor + camera thread); UI polls service
+  state for 8 s after Start/Stop and Status shows permission states.
+  Plan (per user): when workstation `archlinux` is back, reproduce on
+  API 26 + API 34 AVDs there (KVM + logcat) before any v0.1.1 release APK.
 - Added manual-only device test runbook `docs/manual-test-runbook.md`
   (an automated `device-test.sh` was tried and removed at user's request:
   testing is manual actions on phone/HA only).
