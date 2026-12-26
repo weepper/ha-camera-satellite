@@ -122,6 +122,11 @@ class CameraPipeline(
     }
 
     private fun openCamera(handler: Handler) {
+        if (appContext.checkSelfPermission(android.Manifest.permission.CAMERA) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            throw SecurityException("CAMERA permission not granted")
+        }
         val cm = appContext.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         val cameraId = pickBackCamera(cm)
             ?: throw IllegalStateException("no back-facing camera")

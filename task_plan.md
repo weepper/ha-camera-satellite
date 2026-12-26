@@ -6,13 +6,14 @@ LAN-local only: no Google services, no Firebase, no accounts, no cloud.
 
 ## Phases
 - [x] Phase 0: repo scaffold (Gradle, manifest, license, planning files)
-- [ ] Phase 1a: pure logic — motion detector + zones, Wyoming framing codec, thermal policy, HA payload builders (+ unit tests)
-- [ ] Phase 1b: Camera2 pipeline, capability probes, LAN HTTP server (MJPEG + control endpoints)
-- [ ] Phase 1c: HA client + encrypted secrets, snapshot queue, local TTS
-- [ ] Phase 1d: single foreground service (camera|microphone), boot receiver, settings/dashboard UI, zones overlay
-- [ ] Phase 1e: README (HA pairing, example automation, feature-gate matrix, quirks, device checklist), ADR-0001, GitHub Actions (assembleDebug)
-- [ ] Phase 1f: verify — `testDebugUnitTest` + `assembleDebug` green; commit per conventional commit
+- [x] Phase 1a: pure logic — motion detector + zones, Wyoming framing codec, thermal policy, HA payload builders (+ unit tests)
+- [x] Phase 1b: Camera2 pipeline, capability probes, LAN HTTP server (MJPEG + control endpoints)
+- [x] Phase 1c: HA client + encrypted secrets, snapshot queue, local TTS
+- [x] Phase 1d: single foreground service (camera|microphone), boot receiver, settings/dashboard UI, zones overlay
+- [x] Phase 1e: README (HA pairing, example automation, feature-gate matrix, quirks, device checklist), ADR-0001, GitHub Actions (assembleDebug)
+- [x] Phase 1f: verify — `testDebugUnitTest` (26 tests) + `assembleDebug` + `lintDebug` green; conventional commits
 - [ ] STOP for review before Phase 2 (Wyoming satellite service, mDNS, wake word, "what do you see?")
+  — device/emulator acceptance (a)/(c) still needs a real phone; see README checklist
 
 ## Acceptance (Phase 1)
 - (a) API 26: installs, camera service + motion event reach HA, snapshot evaluates via chosen HA AI task, /speak works
