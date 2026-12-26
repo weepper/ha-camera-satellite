@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HA Camera Satellite"
+            android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Phase 1: camera + motion + Home Assistant events. LAN-local only — no account, no cloud, no Google services."
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:text="Status: —"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Features on this device"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/tv_features"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Full per-feature Active/Inactive reasons are listed above. No face recognition anywhere in this app."
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <!-- Home Assistant -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Home Assistant"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Base URL (e.g. http://192.168.1.10:8123)"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <EditText
+            android:id="@+id/et_ha_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="http://your-ha:8123"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Long-lived access token (stored encrypted on-device, never logged)"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <EditText
+            android:id="@+id/et_ha_token"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="HA long-lived token"
+            android:inputType="textPassword"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Webhook ID for state push (HA Settings → Automations → webhook trigger; see README)"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <EditText
+            android:id="@+id/et_webhook_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="webhook_id"
+            android:inputType="text"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Device name"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <EditText
+            android:id="@+id/et_device_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="phone-satellite"
+            android:inputType="text"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btn_list_ai"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="List ai_task entities from HA" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI task entity to use (the model lives entirely in HA; the app never hard-codes one):"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <Spinner
+            android:id="@+id/spinner_ai"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btn_register_companion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Register as HA companion device (experimental)" />
+
+        <!-- LAN endpoints -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="LAN endpoints (token-protected)"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/tv_lan_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/tv_lan_token"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <Button
+            android:id="@+id/btn_regen_lan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Regenerate LAN token" />
+
+        <!-- Detection -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Motion detection"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Latest frame — drag on the image to draw a detection zone. Empty zones = whole frame."
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:background="#222222">
+
+            <ImageView
+                android:id="@+id/iv_frame"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Latest camera frame"
+                android:scaleType="fitCenter" />
+
+            <fr.kakito.hacamerasatellite.ui.ZonesOverlayView
+                android:id="@+id/zones_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_zones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <Button
+            android:id="@+id/btn_clear_zones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Clear all zones" />
+
+        <Button
+            android:id="@+id/btn_refresh_frame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Refresh preview frame" />
+
+        <TextView
+            android:id="@+id/tv_sensitivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sensitivity: 50"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <SeekBar
+            android:id="@+id/seek_sensitivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:min="1"
+            android:progress="50" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Analysis fps (thermal degradation lowers this automatically)"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <Spinner
+            android:id="@+id/spinner_fps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Motion cooldown (seconds)"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <EditText
+            android:id="@+id/et_cooldown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:text="10" />
+
+        <Switch
+            android:id="@+id/switch_motion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Motion detection enabled" />
+
+        <Switch
+            android:id="@+id/switch_stream"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MJPEG streaming enabled (/stream.mjpeg)" />
+
+        <Switch
+            android:id="@+id/switch_tts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Instant local TTS announcement on motion" />
+
+        <EditText
+            android:id="@+id/et_tts_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Motion detected"
+            android:singleLine="true" />
+
+        <Switch
+            android:id="@+id/switch_push"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Push state/events to HA webhook" />
+
+        <Switch
+            android:id="@+id/switch_boot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Autostart on boot (where the OS allows)" />
+
+        <!-- Tests -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Tests"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <EditText
+            android:id="@+id/et_test_speak"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Text to speak locally"
+            android:singleLine="true"
+            android:text="Hello from the camera satellite" />
+
+        <Button
+            android:id="@+id/btn_test_speak"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test speak (local TTS)" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Attachment media-content-id for the snapshot AI test, e.g. media-source://camera/camera.phone_front (a HA camera entity pointing at this phone's /snapshot.jpg — see README)."
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <EditText
+            android:id="@+id/et_attachment_media"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="media-source://camera/…"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btn_snapshot_ai"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test snapshot → HA AI task" />
+
+        <Button
+            android:id="@+id/btn_mic_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mic test (Phase 2 probe)" />
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Save settings" />
+
+        <Button
+            android:id="@+id/btn_start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Start service" />
+
+        <Button
+            android:id="@+id/btn_stop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stop service" />
+
+        <TextView
+            android:id="@+id/tv_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
+
+    </LinearLayout>
+</ScrollView>
